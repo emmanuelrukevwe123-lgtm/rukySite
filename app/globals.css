@@ -7,6 +7,7 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
+  --deepen: 0.04;           /* weekly palettes: see below */
   --bg-0: #fafaf8;
   --fg-0: #1b221d;
   --muted-0: #5f6862;
@@ -31,6 +32,7 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
+  --deepen: 0;
   --bg-0: #121814;
   --fg-0: #e4e9e2;
   --muted-0: #a3ada5;
@@ -80,14 +82,17 @@
 
 /* ==========================================================================
    Weekly palettes
-   The colours above are the sage originals (the -0 names). A palette turns
-   their hue by --dh degrees and scales their colourfulness by --cs, keeping
-   each colour's lightness, so text stays as readable in every palette.
+   The colours above are the sage originals (the -0 names). A palette paints
+   every colour in its own hue (--dh degrees round from sage), at least
+   --wash colourful, so backgrounds and text are tinted too, not just the
+   accents. Light mode also sits --deepen darker, so its background can hold
+   a visible pastel. Lightness is otherwise kept, so text contrast stays at
+   or above the original's in every palette (checked for all of them).
    lib/palettes.ts picks one at random each week and sets data-palette on <html>.
    Browsers without relative colour syntax (before 2024) keep sage.
    ========================================================================== */
 
-:root { --dh: 0; --cs: 1; }
+:root { --dh: 0; --cs: 1; --wash: 0.035; --hue: calc(154.5 + var(--dh)); }
 [data-palette="harbour"] { --dh: 90; --cs: 1.2; }  /* blue */
 [data-palette="clay"] { --dh: -115; --cs: 1.5; }  /* terracotta */
 [data-palette="heather"] { --dh: 160; --cs: 1.2; }  /* plum */
@@ -129,41 +134,44 @@
   --lightbox-bg: var(--lightbox-bg-0);
   --lightbox-text: var(--lightbox-text-0);
 }
+
 .project { --grad: var(--grad-0); --on: var(--on-0); }
 
 @supports (color: oklch(from red l c h)) {
   :root {
-    --bg: oklch(from var(--bg-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --fg: oklch(from var(--fg-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --muted: oklch(from var(--muted-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --faint: oklch(from var(--faint-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --line: oklch(from var(--line-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --accent: oklch(from var(--accent-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --accent-text: oklch(from var(--accent-text-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --panel: oklch(from var(--panel-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --platter: oklch(from var(--platter-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --panel-ring: oklch(from var(--panel-ring-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --sun: oklch(from var(--sun-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --sun-ring: oklch(from var(--sun-ring-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --night: oklch(from var(--night-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --night-fg: oklch(from var(--night-fg-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --night-muted: oklch(from var(--night-muted-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --print: oklch(from var(--print-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --print-stage: oklch(from var(--print-stage-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --nav-bg: oklch(from var(--nav-bg-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --tint: oklch(from var(--tint-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --btn-hover: oklch(from var(--btn-hover-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --ink-fixed: oklch(from var(--ink-fixed-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --sage-ink-fixed: oklch(from var(--sage-ink-fixed-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --sage: oklch(from var(--sage-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --sky-glow: oklch(from var(--sky-glow-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --sky-top: oklch(from var(--sky-top-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --sky-mid: oklch(from var(--sky-mid-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --sky-low: oklch(from var(--sky-low-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --sky-text: oklch(from var(--sky-text-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --star-line: oklch(from var(--star-line-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --lightbox-bg: oklch(from var(--lightbox-bg-0) l calc(c * var(--cs)) calc(h + var(--dh)));
-    --lightbox-text: oklch(from var(--lightbox-text-0) l calc(c * var(--cs)) calc(h + var(--dh)));
+    /* Theme colours: darker by --deepen in light mode */
+    --bg: oklch(from var(--bg-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --fg: oklch(from var(--fg-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --muted: oklch(from var(--muted-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --faint: oklch(from var(--faint-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --line: oklch(from var(--line-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --accent: oklch(from var(--accent-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --accent-text: oklch(from var(--accent-text-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --panel: oklch(from var(--panel-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --platter: oklch(from var(--platter-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --panel-ring: oklch(from var(--panel-ring-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --sun: oklch(from var(--sun-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --sun-ring: oklch(from var(--sun-ring-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --night: oklch(from var(--night-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --night-fg: oklch(from var(--night-fg-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --night-muted: oklch(from var(--night-muted-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --print: oklch(from var(--print-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --print-stage: oklch(from var(--print-stage-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --nav-bg: oklch(from var(--nav-bg-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --tint: oklch(from var(--tint-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --btn-hover: oklch(from var(--btn-hover-0) calc(l - var(--deepen)) max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    /* Fixed colours: the same in both themes */
+    --ink-fixed: oklch(from var(--ink-fixed-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --sage-ink-fixed: oklch(from var(--sage-ink-fixed-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --sage: oklch(from var(--sage-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --sky-glow: oklch(from var(--sky-glow-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --sky-top: oklch(from var(--sky-top-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --sky-mid: oklch(from var(--sky-mid-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --sky-low: oklch(from var(--sky-low-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --sky-text: oklch(from var(--sky-text-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --star-line: oklch(from var(--star-line-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --lightbox-bg: oklch(from var(--lightbox-bg-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
+    --lightbox-text: oklch(from var(--lightbox-text-0) l max(calc(c * var(--cs)), var(--wash)) var(--hue));
   }
   /* Project cards: Work.tsx passes each card's colours already wrapped the same way. */
   .project { --grad: var(--grad-p); --on: var(--on-p); }

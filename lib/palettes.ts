@@ -1,8 +1,8 @@
 /**
  * Weekly colour palettes.
  *
- * Every palette is the original sage design with its hue turned (see
- * "Weekly palettes" in app/globals.css). A new one is picked at random each
+ * Every palette repaints the original sage design in one hue, backgrounds
+ * included (see "Weekly palettes" in app/globals.css). A new one is picked at random each
  * Monday (UTC); every visitor sees the same one that week, and it never
  * repeats two weeks running. No rebuild or deploy is needed for it to change.
  *
@@ -16,14 +16,14 @@ type Palette = {
 };
 
 export const palettes: Palette[] = [
-  { name: "sage", themeColor: ["#fafaf8", "#121814"] },
-  { name: "harbour", themeColor: ["#f8fbfb", "#11171d"] }, // blue
-  { name: "clay", themeColor: ["#fcf9fa", "#1e1410"] }, // terracotta
-  { name: "heather", themeColor: ["#f9fafc", "#19141b"] }, // plum
-  { name: "ochre", themeColor: ["#fcf9f8", "#19160d"] }, // gold
-  { name: "lagoon", themeColor: ["#f9faf9", "#0e1818"] }, // teal
-  { name: "dusk", themeColor: ["#fbf9fb", "#1c1415"] }, // rose
-  { name: "indigo", themeColor: ["#f8fafc", "#14161e"] }, // blue-violet
+  { name: "sage", themeColor: ["#dbf4e2", "#081b0f"] },
+  { name: "harbour", themeColor: ["#deefff", "#071825"] }, // blue
+  { name: "clay", themeColor: ["#ffe7df", "#24100a"] }, // terracotta
+  { name: "heather", themeColor: ["#f6e6fd", "#1c1121"] }, // plum
+  { name: "ochre", themeColor: ["#f6ecd3", "#1d1503"] }, // gold
+  { name: "lagoon", themeColor: ["#d3f5f4", "#001b1b"] }, // teal
+  { name: "dusk", themeColor: ["#ffe5ea", "#230f14"] }, // rose
+  { name: "indigo", themeColor: ["#e7ecff", "#121526"] }, // blue-violet
 ];
 
 /** The week of 30 Nov 2026, when palettes started. Weeks are counted from 1 Jan 1970, starting on Mondays. */
@@ -31,7 +31,7 @@ const FIRST_WEEK = 2970;
 
 /** Wraps every hex colour in a CSS value so it follows the week's palette, like the variables in globals.css. */
 export const inPalette = (css: string) =>
-  css.replace(/#[0-9a-f]{3,8}\b/gi, (hex) => `oklch(from ${hex} l calc(c * var(--cs)) calc(h + var(--dh)))`);
+  css.replace(/#[0-9a-f]{3,8}\b/gi, (hex) => `oklch(from ${hex} l max(calc(c * var(--cs)), var(--wash)) var(--hue))`);
 
 /**
  * Runs in <head> before the page paints, so there is no flash of the wrong colours.
