@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "@/lib/content";
+import { inPalette } from "@/lib/palettes";
 import { useReducedMotion } from "@/lib/useMediaQuery";
 import { HandArrow } from "./HandArrow";
 import { Slot } from "./Slot";
@@ -86,7 +87,14 @@ export function Work() {
             <article
               key={p.title}
               className="project"
-              style={{ "--grad": p.gradient, "--on": p.onColor } as React.CSSProperties}
+              style={
+                {
+                  "--grad-0": p.gradient,
+                  "--on-0": p.onColor,
+                  "--grad-p": inPalette(p.gradient),
+                  "--on-p": inPalette(p.onColor),
+                } as React.CSSProperties
+              }
             >
               <div className="project-art">
                 {/* A project without a screenshot shows its plain colour card, not an empty frame. */}
